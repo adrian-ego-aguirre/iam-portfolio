@@ -63,4 +63,4 @@ Resolve-DnsName microsoft.com
 
 Result: the new domain is up, running at the Windows Server 2025 functional level.
 
-[Domain controller promoted](screenshots/lab-01-dc-promoted.png)
+![Domain controller promoted](screenshots/lab-01-dc-promoted.png)
