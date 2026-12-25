@@ -16,6 +16,7 @@
 | VM | OS | vCPU | RAM | Disk | Network | IP |
 | --- | --- | --- | --- | --- | --- | --- |
 | MHP-DC01 | Windows Server 2025 Standard (Desktop Experience), 180-day evaluation | 2 | 4 GB | 60 GB | NAT Network `MeridianNet` | 10.10.10.10 (static) |
+| MHP-WS01 | Windows 11 Enterprise, 90-day evaluation | 2 | 6 GB | 64 GB | NAT Network `MeridianNet` | DHCP, DNS = 10.10.10.10 |
 
 Domain: `meridianhealth.lab` (NetBIOS `MERIDIAN`)
 
@@ -64,3 +65,26 @@ Resolve-DnsName microsoft.com
 Result: the new domain is up, running at the Windows Server 2025 functional level.
 
 ![Domain controller promoted](screenshots/lab-01-dc-promoted.png)
+
+### 3. Windows 11 client (MHP-WS01)
+
+Create the VM from the Windows 11 Enterprise evaluation ISO and set up a local account. Then, in an elevated PowerShell window:
+
+```powershell
+# The client finds the domain through DNS, so it must use the DC as its DNS server.
+Set-DnsClientServerAddress -InterfaceAlias 'Ethernet' -ServerAddresses 10.10.10.10
+Resolve-DnsName meridianhealth.lab
+
+# Rename the PC and join the domain in one restart.
+Add-Computer -DomainName 'meridianhealth.lab' -NewName 'MHP-WS01' -Credential 'MERIDIAN\Administrator' -Restart
+```
+
+After the restart, confirm the join:
+
+```powershell
+Get-CimInstance Win32_ComputerSystem | Select-Object Name, Domain, PartOfDomain
+```
+
+Result: `MHP-WS01` is a member of `meridianhealth.lab`.
+
+![MHP-WS01 joined to meridianhealth.lab](screenshots/lab-02-client-joined.png)
