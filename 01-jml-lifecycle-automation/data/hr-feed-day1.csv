@@ -1,0 +1,31 @@
+EmployeeID,FirstName,LastName,Department,JobCode,Title,ManagerEmployeeID,Status,StartDate,EndDate,Location
+E10001,Olivia,Bennett,Administration,ADM-PM,Practice Manager,,Active,2021-03-01,,Main Office
+E10002,Marcus,Reyes,Clinical,CLN-PHY,Medical Director,,Active,2019-07-15,,North Clinic
+E10003,Priya,Natarajan,Billing,BIL-MGR,Billing Manager,,Active,2022-01-10,,Main Office
+E10004,Gregory,Walsh,IT,IT-MGR,IT Manager,,Active,2020-05-18,,Main Office
+E10005,Hannah,Cole,HumanResources,HR-GEN,HR Generalist,E10001,Active,2023-02-06,,Main Office
+E10006,Daniel,Kim,Clinical,CLN-PHY,Physician,E10002,Active,2021-09-13,,North Clinic
+E10007,Daniel,Kim,Billing,BIL-SPC,Billing Specialist,E10003,Active,2024-04-22,,Main Office
+E10008,Siobhan,O'Brien,Clinical,CLN-RN,Registered Nurse,E10002,Active,2022-06-27,,North Clinic
+E10009,Aisha,Thompson,Clinical,CLN-RN,Registered Nurse,E10002,Active,2023-08-14,,South Clinic
+E10010,Luis,Fernandez,Clinical,CLN-RN,Registered Nurse,E10002,Active,2020-11-02,,South Clinic
+E10011,Emily,Carter,Clinical,CLN-MA,Medical Assistant,E10002,Active,2024-01-08,,North Clinic
+E10012,Jamal,Washington,Clinical,CLN-MA,Medical Assistant,E10002,Active,2023-05-01,,South Clinic
+E10013,Sofia,Rossi,Clinical,CLN-MA,Medical Assistant,E10002,Active,2025-03-17,,North Clinic
+E10014,Kevin,Nguyen,Clinical,CLN-RN,Registered Nurse,E10002,Active,2021-12-06,,South Clinic
+E10015,Rachel,Goldberg,Clinical,CLN-PHY,Physician,E10002,Active,2022-10-03,,South Clinic
+E10016,Tyler,Brooks,Administration,ADM-FD,Front Desk Coordinator,E10001,Active,2024-07-29,,North Clinic
+E10017,Maria,Lopez,Administration,ADM-FD,Front Desk Coordinator,E10001,Active,2023-03-20,,South Clinic
+E10018,Ethan,Murphy,Administration,ADM-FD,Front Desk Coordinator,E10001,Active,2025-06-09,,Main Office
+E10019,Grace,Liu,Administration,ADM-FD,Front Desk Coordinator,E10001,Active,2024-10-14,,North Clinic
+E10020,Brandon,Scott,Billing,BIL-SPC,Billing Specialist,E10003,Active,2022-08-08,,Main Office
+E10021,Natalie,Price,Billing,BIL-SPC,Billing Specialist,E10003,Active,2023-11-27,,Main Office
+E10022,Omar,Haddad,Billing,BIL-SPC,Billing Specialist,E10003,Active,2025-01-13,,Main Office
+E10023,Jessica,Morales,HumanResources,HR-GEN,HR Generalist,E10001,Active,2024-02-12,,Main Office
+E10024,Ryan,Patel,IT,IT-SUP,IT Support Technician,E10004,Active,2023-09-05,,Main Office
+E10025,Chloe,Martin,IT,IT-SUP,IT Support Technician,E10004,Active,2025-04-21,,Main Office
+E10026,Andre,Jackson,Clinical,CLN-RN,Registered Nurse,E10002,Active,2021-04-19,,North Clinic
+E10027,Megan,Foster,Clinical,CLN-MA,Medical Assistant,E10002,Active,2025-08-04,,South Clinic
+E10028,Victor,Alvarez,Administration,ADM-FD,Front Desk Coordinator,E10001,Active,2025-10-20,,South Clinic
+E10029,Lauren,Hughes,Billing,BIL-SPC,Billing Specialist,E10003,Active,2024-12-02,,Main Office
+E10030,Samuel,Ortiz,Clinical,CLN-RN,Registered Nurse,E10002,Active,2027-02-01,,North Clinic
