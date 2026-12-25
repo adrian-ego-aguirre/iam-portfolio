@@ -356,7 +356,7 @@ function Invoke-JMLActivation {
     }
     try {
         Enable-ADAccount -Identity $User.DistinguishedName -ErrorAction Stop
-        Set-ADUser -Identity $User.DistinguishedName -Description "Joiner $($Record.StartDate)" -ErrorAction Stop
+        Set-ADUser -Identity $User.DistinguishedName -Description "Joiner $($Record.StartDate)" -ChangePasswordAtLogon $true -ErrorAction Stop
         Write-JMLLog -Action Activate -EmployeeId $Record.EmployeeID -SamAccountName $User.SamAccountName -Result Success -Detail "Enabled on start date $($Record.StartDate)"
     }
     catch {
