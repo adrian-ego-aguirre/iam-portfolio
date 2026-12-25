@@ -1,0 +1,11 @@
+JobCode,RoleName,Department,ResourceGroups
+CLN-PHY,Physician,Clinical,APP-EHR-ClinicalChart;APP-EHR-ePrescribe;FS-Clinical-Modify;M365-Clinical-Staff
+CLN-RN,Registered Nurse,Clinical,APP-EHR-ClinicalChart;FS-Clinical-Modify;M365-Clinical-Staff
+CLN-MA,Medical Assistant,Clinical,APP-EHR-ClinicalChart-Limited;FS-Clinical-Read;M365-Clinical-Staff
+ADM-FD,Front Desk Coordinator,Administration,APP-EHR-Scheduling;FS-FrontDesk-Modify;M365-Admin-Staff
+ADM-PM,Practice Manager,Administration,APP-EHR-Scheduling;APP-EHR-Reporting;FS-FrontDesk-Modify;FS-Management-Modify;M365-Admin-Staff
+BIL-SPC,Billing Specialist,Billing,APP-Billing-User;FS-Billing-Modify;M365-Billing-Staff
+BIL-MGR,Billing Manager,Billing,APP-Billing-User;APP-Billing-Approver;FS-Billing-Modify;FS-Management-Read;M365-Billing-Staff
+HR-GEN,HR Generalist,HumanResources,APP-HRIS-User;FS-HR-Modify;M365-HR-Staff
+IT-SUP,IT Support Technician,IT,APP-ITSM-Agent;FS-IT-Modify;M365-IT-Staff
+IT-MGR,IT Manager,IT,APP-ITSM-Agent;APP-ITSM-Admin;FS-IT-Modify;FS-Management-Read;M365-IT-Staff
