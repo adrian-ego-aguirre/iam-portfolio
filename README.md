@@ -16,7 +16,7 @@ IAM Analyst · Identity and Access Administrator · Identity Governance · Micro
 
 | # | Project | What it demonstrates | Status |
 | --- | --- | --- | --- |
-| 1 | Identity lifecycle (JML) automation in Active Directory | Joiner-Mover-Leaver, user provisioning and deprovisioning, RBAC (AGDLP), PowerShell automation, audit logging | In progress |
+| 1 | [Identity lifecycle (JML) automation in Active Directory](01-jml-lifecycle-automation/) | Joiner-Mover-Leaver, user provisioning and deprovisioning, RBAC (AGDLP), PowerShell automation, audit logging | Complete |
 | 2 | Microsoft Entra ID access security baseline | Conditional Access, MFA, admin role least privilege, emergency access accounts | Planned |
 | 3 | Privileged access and access reviews in Entra ID | Privileged Identity Management (just-in-time roles), access reviews, entitlement management | Planned |
 | 4 | Access audit and compliance reporting | Stale and orphaned accounts, privileged group membership, MFA registration reporting | Planned |
