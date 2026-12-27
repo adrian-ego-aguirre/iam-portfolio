@@ -1,0 +1,56 @@
+# Design: MFA and Conditional Access baseline
+
+Status: planned. Changes made during the build are recorded here with the reason.
+
+## Conditional Access policies
+
+Every policy excludes the group `CA-Exclude-EmergencyAccess`, starts in **report-only** mode, and is enforced only after its results have been reviewed.
+
+| Name | Users | Target | Condition | Control |
+| --- | --- | --- | --- | --- |
+| `CA001-AllUsers-AllApps-Block-LegacyAuth` | All users | All resources | Client apps: Exchange ActiveSync, other clients | Block |
+| `CA002-AllUsers-AllApps-Require-MFA` | All users | All resources | None | Authentication strength: Multifactor authentication |
+| `CA003-Admins-AllApps-Require-PhishingResistantMFA` | Admin directory roles | All resources | None | Authentication strength: Phishing-resistant MFA |
+| `CA004-AllUsers-AllApps-Block-DeviceCodeFlow` | All users | All resources | Authentication flows: device code flow | Block |
+| `CA005-AllUsers-SecurityInfo-Require-MFA` | All users | User action: register security information | None | Authentication strength: Multifactor authentication |
+| `CA006-AllUsers-AllApps-Require-MFA-RiskySignIn` | All users | All resources | Sign-in risk: medium, high | Multifactor authentication, sign-in frequency: every time |
+
+## Admin roles
+
+| Person | Everyday account | Before (planted for the lab) | After: separate admin account | Role |
+| --- | --- | --- | --- | --- |
+| Lab owner | none | Global Administrator | `adm-adrian` | Global Administrator |
+| Gregory Walsh, IT Manager | `gwalsh` | Global Administrator | `adm-gwalsh` | Conditional Access Administrator |
+| Ryan Patel, Senior IT Support | `rpatel` | Global Administrator | `adm-rpatel` | Authentication Administrator |
+| Chloe Martin, IT Support | `cmartin` | Global Administrator | `adm-cmartin` | Helpdesk Administrator |
+| Emergency access | none | none | `emergency01`, `emergency02` | Global Administrator, permanent |
+
+Target: three Global Administrators, two of them emergency accounts. Project 3 replaces standing admin roles with just-in-time access.
+
+## Authentication methods
+
+| Method | Used by | Reason |
+| --- | --- | --- |
+| Passkey in Microsoft Authenticator | Admins | Bound to the real sign-in site, so a fake page cannot reuse it |
+| Microsoft Authenticator push with number matching | Staff | Stronger than a password alone, simple to roll out |
+| Temporary Access Pass | New or recovering users | Time-limited code that lets someone register a first method safely |
+| Passkey on the lab PC (Windows Hello) | Emergency accounts | Keeps them independent of the phone used by the normal admin |
+| SMS and voice | Nobody | Phishable, and being retired by Microsoft |
+
+## Design decisions
+
+| Decision | Reason |
+| --- | --- |
+| Conditional Access replaces security defaults | Security defaults are free but only on or off: no exclusions, conditions or report-only mode |
+| Emergency accounts are excluded from every policy | A mistake in one policy must not lock out the whole organization |
+| Emergency accounts still have passkeys | Microsoft requires MFA for its admin portals regardless of Conditional Access exclusions |
+| The exclusion group is role-assignable | Anyone who can edit that group can bypass every policy, so only top-level admins may change it |
+| Cloud-only test users | The lab's Active Directory is not synced. Usernames match Project 1 so the two can be compared |
+| No user risk policy | Leaked-credential risk cannot be tested realistically in a lab, so it is not claimed |
+
+## Lab limits
+
+- A real organization would store two hardware security keys in separate secure places. Here both emergency passkeys are on one PC.
+- The tenant has a handful of test users, not 1,200 staff.
+- Without real mailboxes, the legacy authentication block is checked with the What If tool, not a live mail client.
+- When the trial ends, Conditional Access policies stay but can no longer be edited.

@@ -1,0 +1,13 @@
+Username,DisplayName,Department,Title,AccountType
+dkim,Daniel Kim,Clinical,Physician,Staff
+sobrien,Siobhan O'Brien,Clinical,Registered Nurse,Staff
+srossi,Sofia Rossi,Clinical,Medical Assistant,Staff
+emurphy,Ethan Murphy,Administration,Front Desk Coordinator,Staff
+pnatarajan,Priya Natarajan,Billing,Billing Manager,Staff
+hcole,Hannah Cole,HumanResources,HR Generalist,Staff
+gwalsh,Gregory Walsh,IT,IT Manager,Staff
+rpatel,Ryan Patel,IT,Senior IT Support Technician,Staff
+cmartin,Chloe Martin,IT,IT Support Technician,Staff
+adm-gwalsh,Gregory Walsh (Admin),IT,IT Manager,Admin
+adm-rpatel,Ryan Patel (Admin),IT,Senior IT Support Technician,Admin
+adm-cmartin,Chloe Martin (Admin),IT,IT Support Technician,Admin
