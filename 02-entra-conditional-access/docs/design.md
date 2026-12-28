@@ -27,6 +27,16 @@ Every policy excludes the group `CA-Exclude-EmergencyAccess`, starts in **report
 
 Target: three Global Administrators, two of them emergency accounts. Project 3 replaces standing admin roles with just-in-time access.
 
+## Groups
+
+| Group | Members | Purpose |
+| --- | --- | --- |
+| `SG-Staff` | 9 everyday accounts | Licensing and staff sign-in methods |
+| `SG-Admins` | `adm-adrian` and 3 separate admin accounts | Licensing and admin sign-in methods. Gives no admin rights |
+| `CA-Exclude-EmergencyAccess` | `emergency01`, `emergency02` | Excluded from every Conditional Access policy |
+
+[scripts/New-LabUsers.ps1](../scripts/New-LabUsers.ps1) creates the test users and the first two groups. Roles are assigned by hand, so account creation can never grant admin rights.
+
 ## Authentication methods
 
 | Method | Used by | Reason |
@@ -47,6 +57,10 @@ Target: three Global Administrators, two of them emergency accounts. Project 3 r
 | The exclusion group is role-assignable | Anyone who can edit that group can bypass every policy, so only top-level admins may change it |
 | Cloud-only test users | The lab's Active Directory is not synced. Usernames match Project 1 so the two can be compared |
 | No user risk policy | Leaked-credential risk cannot be tested realistically in a lab, so it is not claimed |
+
+## Starting point of the lab tenant
+
+Recorded on December 27, 2026, before any changes: one user (`adm-adrian`, Global Administrator), no groups, a Microsoft Entra ID P2 trial, and security defaults **on**. The "before" role assignments in the table above are planted later to simulate the scenario.
 
 ## Lab limits
 

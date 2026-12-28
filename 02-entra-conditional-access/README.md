@@ -15,6 +15,8 @@
 - There is no tested way back in if a policy mistake locks out every admin.
 - Nobody reviews sign-in logs unless something breaks.
 
+**Scenario and lab are not the same thing.** The points above are the fictional company's problem. The real lab tenant is new, so it started with Microsoft's **security defaults** switched on, which already require MFA. The work here is to replace that fixed, on-or-off protection with Conditional Access policies that can be targeted, tested and monitored.
+
 **Why now:** one phished password could expose patient information, and one phished IT account could expose the whole tenant. Microsoft is also [retiring its own SMS and voice MFA](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement) for most users on February 1, 2027, so staff on text messages need a replacement.
 
 **Business requirements**
@@ -57,9 +59,9 @@ Full settings, admin roles and reasoning: [docs/design.md](docs/design.md). Test
 
 | Phase | Work | Needs P2 trial | Status |
 | --- | --- | --- | --- |
-| 1 | Scenario, design, test plan | No | In progress |
-| 2 | Tenant, named admin, two emergency accounts, baseline evidence | Trial starts here | Planned |
-| 3 | Test users, groups, admin role cleanup | No | Planned |
+| 1 | Scenario, design, test plan | No | Done |
+| 2 | Tenant, named admin, two emergency accounts, baseline evidence | Trial starts here | In progress |
+| 3 | Test users, groups, admin role cleanup | No | In progress |
 | 4 | Authentication methods: passkeys, Authenticator, Temporary Access Pass | No | Planned |
 | 5 | Conditional Access policies in report-only mode | Yes | Planned |
 | 6 | Enforce in stages, run every test | Yes | Planned |
