@@ -16,8 +16,8 @@ Actual results are filled in only from what is observed in the lab.
 | C10 | Risky sign-in | Sign in as a test user from Tor Browser | Risk detected and CA006 requires fresh MFA | | Not run | |
 | C11 | Least privilege, allowed task | As `adm-cmartin`, reset a staff password | Succeeds | | Not run | |
 | C12 | **Negative:** least privilege | As `adm-cmartin`, try to change a Conditional Access policy | Refused | | Not run | |
-| C13 | Global Administrator cleanup | List role members before and after | Everyday accounts gone; three members remain | | Not run | |
-| C14 | Report-only has no effect | Sign in while CA003 is report-only, using push | Access granted; log shows what CA003 would have done | | Not run | |
+| C13 | Global Administrator cleanup | List role members before and after | Everyday accounts gone; three members remain | Six active assignments before, including `gwalsh`, `rpatel` and `cmartin`. Three after: `adm-adrian`, `emergency01`, `emergency02`. Checked December 28, 2026 | Pass | [07-global-admins-before.png](../screenshots/07-global-admins-before.png), [08-global-admins-after.png](../screenshots/08-global-admins-after.png) |
+| C14 | Report-only has no effect | Sign in as `adm-adrian` with password and push while CA003 is report-only | Access granted; log shows what CA003 would have done | | Not run | |
 
 ## Defects found
 
