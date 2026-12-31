@@ -1,6 +1,6 @@
 # Design: MFA and Conditional Access baseline
 
-Status: planned. Changes made during the build are recorded here with the reason.
+Status: policies built in report-only mode on December 30, 2026, not enforced yet. Changes made during the build are recorded here with the reason.
 
 ## Conditional Access policies
 
@@ -13,7 +13,11 @@ Every policy excludes the group `CA-Exclude-EmergencyAccess`, starts in **report
 | `CA003-Admins-AllApps-Require-PhishingResistantMFA` | Admin directory roles | All resources | None | Authentication strength: Phishing-resistant MFA |
 | `CA004-AllUsers-AllApps-Block-DeviceCodeFlow` | All users | All resources | Authentication flows: device code flow | Block |
 | `CA005-AllUsers-SecurityInfo-Require-MFA` | All users | User action: register security information | None | Authentication strength: Multifactor authentication |
-| `CA006-AllUsers-AllApps-Require-MFA-RiskySignIn` | All users | All resources | Sign-in risk: medium, high | Multifactor authentication, sign-in frequency: every time |
+| `CA006-AllUsers-AllApps-Require-MFA-RiskySignIn` | All users | All resources | Sign-in risk: medium, high | Authentication strength: Multifactor authentication. Sign-in frequency: every time |
+
+**Rollout order.** Security defaults stay on while the policies are in report-only mode, so the tenant always has MFA protection. They are switched off only when the policies are enforced. The admin center allowed report-only policies to be created with security defaults still on.
+
+**CA005 is a special case.** [Report-only mode cannot evaluate policies that target user actions](https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-report-only), so CA005 is checked with the What If tool before it is enforced. On December 31, 2026, What If showed CA005 applying to `srossi`, who has no sign-in method registered.
 
 ## Admin roles
 
@@ -46,6 +50,8 @@ Target: three Global Administrators, two of them emergency accounts. Project 3 r
 | Temporary Access Pass | New or recovering users | Time-limited code that lets someone register a first method safely |
 | Passkey on the lab PC (Windows Hello) | Emergency accounts | Keeps them independent of the phone used by the normal admin |
 | SMS and voice | Nobody | Phishable, and being retired by Microsoft |
+
+**As built (December 28, 2026):** SMS and voice call are off for the whole tenant. Passkeys, Microsoft Authenticator and Temporary Access Pass are on. Software OATH codes and email one-time passcodes were left at Microsoft's defaults. The four admin accounts each have a passkey. `sobrien` has Authenticator push only and `srossi` has no method, because the tests need one user of each kind.
 
 ## Design decisions
 
